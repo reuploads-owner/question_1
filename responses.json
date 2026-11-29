@@ -41,6 +41,12 @@
       "email": "daugherty.liam674@gmail.com",
       "id": "a-mx2gpdqr-mks9vjy3",
       "time": "2026-11-29T23:21:43.660Z"
+    },
+    {
+      "answer": "Home",
+      "email": "bsande1997@gmail.com",
+      "id": "a-mx2hf6uc-5oekff22",
+      "time": "2026-11-29T23:41:27.940Z"
     }
   ],
   "voters": [
@@ -50,6 +56,7 @@
     "a-mx12bkgb-1wb6xav3",
     "a-mx1o3dtx-4vvg1vf2",
     "a-mx29zuh1-jkk6n1gq",
-    "a-mx2gpdqr-mks9vjy3"
+    "a-mx2gpdqr-mks9vjy3",
+    "a-mx2hf6uc-5oekff22"
   ]
 }
