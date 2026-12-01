@@ -53,6 +53,12 @@
       "email": "jennymeze99@gmail.com",
       "id": "a-mx4kcx2f-jk6jb7qq",
       "time": "2026-12-01T10:38:37.113Z"
+    },
+    {
+      "answer": "snowdin",
+      "email": "goomyloid@gmail.com",
+      "id": "a-mx4zit0w-r8siox4s",
+      "time": "2026-12-01T17:43:26.598Z"
     }
   ],
   "voters": [
@@ -64,6 +70,7 @@
     "a-mx29zuh1-jkk6n1gq",
     "a-mx2gpdqr-mks9vjy3",
     "a-mx2hf6uc-5oekff22",
-    "a-mx4kcx2f-jk6jb7qq"
+    "a-mx4kcx2f-jk6jb7qq",
+    "a-mx4zit0w-r8siox4s"
   ]
 }
