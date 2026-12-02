@@ -65,6 +65,12 @@
       "email": "jenna.jeffrey.tails@gmail.com",
       "id": "a-mx50bv5s-zftg76v6",
       "time": "2026-12-01T18:07:52.381Z"
+    },
+    {
+      "answer": "LAKE",
+      "email": "bunnyquinn.11@gmail.com",
+      "id": "a-mx5l77i4-barjgsca",
+      "time": "2026-12-02T03:50:13.450Z"
     }
   ],
   "voters": [
@@ -78,6 +84,7 @@
     "a-mx2hf6uc-5oekff22",
     "a-mx4kcx2f-jk6jb7qq",
     "a-mx4zit0w-r8siox4s",
-    "a-mx50bv5s-zftg76v6"
+    "a-mx50bv5s-zftg76v6",
+    "a-mx5l77i4-barjgsca"
   ]
 }
