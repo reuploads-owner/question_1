@@ -1,0 +1,196 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+
+body {
+  background: #000;
+  color: #e6e6e6;
+  font-family: "Courier New", Courier, monospace;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* еле видимый снег */
+.snow {
+  position: fixed;
+  inset: -10%;
+  z-index: 5;
+  pointer-events: none;
+  background-image: url("her_snow.gif");
+  background-repeat: repeat;
+  opacity: 0.12;
+  animation: snow-drift 16s linear infinite;
+}
+
+.scanlines, .noise, .vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.scanlines {
+  z-index: 20;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0,0,0,0) 0px,
+    rgba(0,0,0,0) 2px,
+    rgba(0,0,0,0.35) 3px,
+    rgba(0,0,0,0.35) 4px
+  );
+  opacity: 0.55;
+}
+
+.noise {
+  z-index: 19;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: noise-shift 0.6s steps(3) infinite;
+}
+
+.vignette {
+  z-index: 18;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0) 30%, rgba(0,0,0,0.9) 100%);
+}
+
+.terminal {
+  position: relative;
+  z-index: 30;
+  width: min(90vw, 640px);
+  padding: 2rem;
+  text-align: center;
+  animation: flicker 7s infinite;
+}
+
+.prompt {
+  font-size: clamp(1.2rem, 3.6vw, 1.9rem);
+  letter-spacing: 3px;
+  margin-bottom: 2.5rem;
+}
+
+#gate-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+#code {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #3a3a3a;
+  padding: 0.7rem 0;
+  color: #f0f0f0;
+  font-family: inherit;
+  font-size: 1rem;
+  letter-spacing: 2px;
+  text-align: center;
+  outline: none;
+  caret-color: #fff;
+}
+
+#code:focus {
+  border-bottom-color: #fff;
+  text-shadow: 0 0 8px rgba(255,255,255,0.4);
+}
+
+button {
+  align-self: center;
+  min-width: 200px;
+  padding: 0.8rem 1.5rem;
+  background: transparent;
+  border: 1px solid transparent;
+  color: #c9c9c9;
+  font-family: inherit;
+  font-size: 1rem;
+  letter-spacing: 3px;
+  cursor: pointer;
+  transition: background 0.12s linear, color 0.12s linear;
+}
+
+button:hover,
+button:focus-visible {
+  background: #e6e6e6;
+  color: #000;
+  outline: none;
+}
+
+.hint {
+  margin-top: 2rem;
+  min-height: 1.4em;
+  font-size: 0.78rem;
+  letter-spacing: 1.5px;
+  color: #7a7a7a;
+}
+
+.hint.show { animation: hint-in 0.45s ease-out; }
+
+#reveal img {
+  max-width: min(80vw, 560px);
+  max-height: 70vh;
+  object-fit: contain;
+  animation: reveal-in 1.2s ease-out;
+}
+
+.hidden { display: none !important; }
+
+.glitch { position: relative; display: inline-block; }
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.glitch::before { animation: glitch-a 3.2s infinite linear alternate-reverse; }
+.glitch::after  { animation: glitch-b 2.7s infinite linear alternate-reverse; }
+
+@keyframes glitch-a {
+  0%   { clip-path: inset(10% 0 78% 0); transform: translate(-2px,0); }
+  20%  { clip-path: inset(62% 0 18% 0); transform: translate(2px,0); }
+  40%  { clip-path: inset(35% 0 52% 0); transform: translate(-1px,0); }
+  60%  { clip-path: inset(80% 0 5% 0);  transform: translate(2px,0); }
+  80%  { clip-path: inset(22% 0 66% 0); transform: translate(-2px,0); }
+  100% { clip-path: inset(48% 0 38% 0); transform: translate(1px,0); }
+}
+@keyframes glitch-b {
+  0%   { clip-path: inset(70% 0 12% 0); transform: translate(2px,0); }
+  25%  { clip-path: inset(15% 0 70% 0); transform: translate(-2px,0); }
+  50%  { clip-path: inset(45% 0 40% 0); transform: translate(1px,0); }
+  75%  { clip-path: inset(88% 0 4% 0);  transform: translate(-1px,0); }
+  100% { clip-path: inset(28% 0 60% 0); transform: translate(2px,0); }
+}
+@keyframes flicker {
+  0%,19%,21%,23%,25%,54%,56%,100% { opacity: 1; }
+  20%,24%,55% { opacity: 0.8; }
+}
+@keyframes noise-shift {
+  0%   { transform: translate(0,0); }
+  33%  { transform: translate(-2%,1%); }
+  66%  { transform: translate(1%,-2%); }
+  100% { transform: translate(0,0); }
+}
+@keyframes snow-drift {
+  from { background-position: 0 0; }
+  to   { background-position: 40px 80px; }
+}
+@keyframes hint-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes reveal-in {
+  from { opacity: 0; filter: brightness(2); }
+  to   { opacity: 1; filter: brightness(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .terminal, .noise, .snow, .glitch::before, .glitch::after,
+  .hint.show, #reveal img { animation: none; }
+  .glitch::before, .glitch::after { display: none; }
+}
