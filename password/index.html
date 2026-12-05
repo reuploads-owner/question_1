@@ -1,1 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Write the correct words.</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="snow" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
 
+  <main class="terminal">
+    <section id="gate">
+      <p class="prompt glitch" data-text="Write the correct words.">Write the correct words.</p>
+
+      <form id="gate-form" autocomplete="off" novalidate>
+        <input
+          id="code"
+          type="text"
+          aria-label="code word"
+          spellcheck="false"
+          autocomplete="off"
+          autofocus
+        >
+        <button type="submit">Proceed</button>
+      </form>
+
+      <p class="hint" id="hint" aria-live="polite"></p>
+    </section>
+
+    <section id="reveal" class="hidden">
+      <img src="another_enemy.png" alt="another enemy">
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
